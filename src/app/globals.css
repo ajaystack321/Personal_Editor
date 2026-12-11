@@ -1,26 +1,45 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: #f1f5f9;
+  color: #1e293b;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.document-content {
+  min-height: 650px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.document-content h1 { font-size: 2em; font-weight: bold; }
+.document-content h2 { font-size: 1.5em; font-weight: bold; }
+.document-content h3 { font-size: 1.25em; font-weight: bold; }
+.document-content p { margin: 0.7em 0; }
+.document-content ul { list-style: disc; padding-left: 2em; }
+.document-content ol { list-style: decimal; padding-left: 2em; }
+.document-content blockquote {
+  border-left: 4px solid #94a3b8;
+  padding-left: 1em;
+  color: #64748b;
+}
+.document-content table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.document-content td, .document-content th {
+  border: 1px solid #cbd5e1;
+  padding: 8px;
+  min-width: 80px;
+}
+.document-content img { max-width: 100%; height: auto; }
+.document-content p.is-editor-empty:first-child::before {
+  content: "Start writing your document...";
+  color: #94a3b8;
+  pointer-events: none;
+  float: left;
+  height: 0;
 }
