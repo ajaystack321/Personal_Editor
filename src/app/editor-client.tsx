@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -211,7 +211,10 @@ export default function Home() {
             className="bg-blue-600 text-white rounded-lg px-4 py-2">
             Save Document
           </button>
-          <button onClick={() => supabase.auth.signOut()}
+          <button onClick={async () => {
+            if (!supabase) return;
+            await supabase.auth.signOut();
+          }}
             className="border rounded-lg px-4 py-2">Logout</button>
         </div>
       </header>
